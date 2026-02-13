@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company - Your Digital Twin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#f4f1ea',
+                        'cream-dark': '#efece2',
+                        'cream-darker': '#e6e2d6',
+                        dark: '#1a1a1a',
+                        'brand-yellow': '#facc15',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Typography Utilities */
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
+        
+        /* Animation keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Base animation classes */
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        .animate-scale-in {
+            opacity: 0;
+            animation: scaleIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        /* Staggered delays */
+        .delay-0 { animation-delay: 0ms; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-700 { animation-delay: 700ms; }
+
+        /* Custom Scrollbar for Phone Mockup */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Blob Shapes */
+        .blob-shape-1 { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        .blob-shape-2 { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        .blob-shape-3 { border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up,
+            .animate-fade-in,
+            .animate-scale-in {
+                animation: none;
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-dark antialiased overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Top Banner -->
+    <div class="bg-cream w-full py-3 text-center text-sm font-medium text-dark border-b border-cream-darker animate-fade-in delay-0 relative z-50">
+        <p>Get 20% off <span class="italic font-serif">Pro Subscription</span> <span class="inline-block ml-1">⟶</span></p>
+    </div>
+
+    <!-- Header / Logo -->
+    <header class="w-full pt-12 pb-8 flex flex-col items-center justify-center animate-fade-in delay-100 relative z-40">
+        <div class="text-5xl font-serif font-bold tracking-tight mb-2 relative">
+            Sentience<span class="text-dark">.</span>
+        </div>
+        <p class="text-[#475569] text-lg">Your <span class="italic font-serif">secure</span> digital twin</p>
+    </header>
+
+    <!-- Main Hero Content -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-6 lg:px-8 pt-8 lg:pt-16 pb-0 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10">
+        
+        <!-- Left Column: Text -->
+        <div class="flex flex-col items-start text-left max-w-2xl mx-auto lg:mx-0">
+            <h1 class="text-balance text-5xl sm:text-6xl lg:text-[5rem] font-serif font-medium leading-[1.05] tracking-tight mb-8 text-dark animate-fade-in-up delay-200">
+                What makes<br class="hidden lg:block">
+                you, you?
+            </h1>
+            
+            <p class="text-pretty text-lg text-gray-500 leading-relaxed mb-10 max-w-lg animate-fade-in-up delay-300">
+                Sentience creates your digital twin by continuously capturing and learning from your entire digital life. Recall anything, instantly.
+            </p>
+
+            <div class="flex flex-wrap gap-4 animate-fade-in-up delay-400">
+                <!-- App Store Button -->
+                <a href="#" class="inline-flex items-center bg-black text-white rounded-lg px-4 py-2 hover:opacity-80 transition-opacity">
+                    <svg class="w-8 h-8 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.864 13.978c-.022-2.52 2.06-3.733 2.155-3.784-1.173-1.714-3-1.948-3.636-1.97-1.536-.157-3.004.905-3.784.905-.788 0-1.99-.884-3.277-.862-1.686.024-3.243.98-4.113 2.49-1.755 3.04-.45 7.542 1.258 10.01 0.835 1.206 1.82 2.56 3.12 2.513 1.25-.046 1.72-.81 3.23-.81 1.51 0 1.933.81 3.254.788 1.347-.024 2.2-1.228 3.024-2.443.95-1.388 1.34-2.735 1.363-2.806-.03-.013-2.618-1.005-2.593-4.03zM14.92 5.22c.68-0.825 1.14-1.97 1.014-3.11-.98.04-2.168.654-2.87 1.474-.63.726-1.176 1.89-1.028 3.016 1.09.085 2.203-.55 2.883-1.38z"/>
+                    </svg>
+                    <div class="flex flex-col items-start leading-none">
+                        <span class="text-[10px] uppercase tracking-wide">Download on the</span>
+                        <span class="text-lg font-semibold -mt-1">App Store</span>
+                    </div>
+                </a>
+
+                <!-- Google Play Button -->
+                <a href="#" class="inline-flex items-center bg-black text-white rounded-lg px-4 py-2 hover:opacity-80 transition-opacity">
+                    <svg class="w-7 h-7 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.3,13.08L18.33,11.95L15.39,13.72L18.33,15.47L20.3,14.33C20.97,13.95 20.97,13.32 20.3,13.08M13.69,12L3.84,2.15L16.81,8.87L13.69,12Z" />
+                    </svg>
+                    <div class="flex flex-col items-start leading-none">
+                        <span class="text-[10px] uppercase tracking-wide">Get it on</span>
+                        <span class="text-lg font-semibold -mt-1">Google Play</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Column: Phone Mockup & Blobs -->
+        <div class="relative w-full flex justify-center lg:justify-end items-center h-[600px] lg:h-[800px] perspective-1000">
+            
+            <!-- Background Blobs -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <!-- Large bottom blob -->
+                <div class="absolute bottom-0 left-0 lg:left-20 w-64 h-64 lg:w-96 lg:h-96 bg-cream-dark blob-shape-1 animate-scale-in delay-300 opacity-80"></div>
+                <!-- Top right blob -->
+                <div class="absolute top-10 right-0 lg:right-10 w-72 h-72 lg:w-80 lg:h-80 bg-cream-dark blob-shape-2 animate-scale-in delay-500 opacity-60"></div>
+                <!-- Small accent blob -->
+                <div class="absolute bottom-40 right-10 lg:right-0 w-32 h-32 bg-cream-darker blob-shape-3 animate-scale-in delay-700 opacity-70"></div>
+            </div>
+
+            <!-- Phone Frame -->
+            <div class="relative z-20 w-[300px] h-[600px] sm:w-[340px] sm:h-[680px] bg-black rounded-[3rem] border-[8px] border-gray-800 shadow-2xl overflow-hidden animate-fade-in-up delay-500 transform transition-transform hover:scale-[1.01] duration-500">
+                
+                <!-- Dynamic Island / Notch -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-7 bg-black rounded-b-2xl z-30"></div>
+
+                <!-- Screen Content -->
+                <div class="w-full h-full bg-cream flex flex-col relative overflow-hidden">
+                    
+                    <!-- Status Bar -->
+                    <div class="flex justify-between items-center px-6 pt-3 pb-2 text-[10px] font-semibold text-dark z-20">
+                        <span>9:41</span>
+                        <div class="flex gap-1.5 items-center">
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M1.66 11.11c5.47 5.94 14.33 6.68 19.4 1.61l1.28 1.28C16.59 19.75 6.88 18.87.38 12.38c.39-.42.82-.84 1.28-1.27zM12 2C7.39 2 3.12 4.13.38 7.53c.39.42.82.84 1.28 1.27C4.12 6.13 7.89 4.25 12 4.25s7.88 1.88 10.34 4.55c.46-.43.89-.85 1.28-1.27C20.88 4.13 16.61 2 12 2z"/></svg>
+                            <div class="w-5 h-2.5 border border-current rounded-sm relative"><div class="absolute inset-0.5 bg-current w-3/4"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- App Header -->
+                    <div class="flex justify-between items-center px-4 py-2 z-20">
+                        <div class="w-8 h-8 rounded-full overflow-hidden border border-gray-200">
+                            <img src="https://placehold.co/100x100/6b7280/ffffff?text=U" alt="User" class="w-full h-full object-cover">
+                        </div>
+                        <button class="flex items-center gap-1 bg-white px-3 py-1 rounded-full shadow-sm text-xs font-medium border border-gray-100">
+                            <div class="w-2 h-2 bg-dark rounded-full"></div>
+                            Memory
+                        </button>
+                    </div>
+
+                    <!-- Main Screen Content -->
+                    <div class="flex-grow flex flex-col items-center justify-center px-6 text-center relative z-10">
+                        <!-- Decorative background circle inside phone -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-white rounded-full blur-2xl opacity-60"></div>
+
+                        <h2 class="font-serif text-3xl text-dark mb-2 relative">Recall anything<br>instantly</h2>
+                        <p class="text-xs text-gray-500 mb-6 max-w-[180px] relative">Your digital twin learns from every article, meeting, and thought.</p>
+                        
+                        <button class="bg-brand-yellow text-dark px-6 py-3 rounded-full text-sm font-medium shadow-sm hover:shadow-md transition-shadow flex items-center gap-1 relative">
+                            Start Syncing 
+                            <span class="text-lg leading-none ml-1">+</span>
+                        </button>
+                    </div>
+
+                    <!-- Bottom Navigation -->
+                    <div class="bg-white/80 backdrop-blur-md border-t border-gray-100 px-6 py-4 flex justify-between items-center z-20">
+                        <div class="flex flex-col items-center gap-1">
+                            <div class="w-5 h-5 bg-dark rounded-lg"></div>
+                            <span class="text-[9px] font-medium text-dark">Recall</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 opacity-40">
+                            <div class="flex items-end gap-0.5 h-5">
+                                <div class="w-1 h-2 bg-dark rounded-sm"></div>
+                                <div class="w-1 h-4 bg-dark rounded-sm"></div>
+                                <div class="w-1 h-3 bg-dark rounded-sm"></div>
+                            </div>
+                            <span class="text-[9px] font-medium text-dark">Twin</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-1 opacity-40">
+                            <div class="w-5 h-5 bg-gray-400 rounded-sm"></div>
+                            <span class="text-[9px] font-medium text-dark">Search</span>
+                        </div>
+                    </div>
+
+                    <!-- Home Indicator -->
+                    <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 bg-dark rounded-full z-30"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Dark Section (Curve) -->
+    <div class="w-full bg-[#1f1f1f] h-24 lg:h-32 rounded-t-[2.5rem] lg:rounded-t-[4rem] mt-auto relative z-20 animate-fade-in delay-700"></div>
+
+</body>
+</html>
